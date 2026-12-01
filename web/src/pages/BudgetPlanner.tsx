@@ -169,6 +169,9 @@ export function BudgetPlanner() {
       }
 
       doc.save(`BudgetPlannerPlus_budget_${month}.pdf`)
+    } catch (err) {
+      console.error('PDF export failed', err)
+      window.alert(`Could not export the PDF: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
       setIsExportingMonth(false)
     }
@@ -235,6 +238,9 @@ export function BudgetPlanner() {
       })
 
       doc.save(`BudgetPlannerPlus_budget_ytd_${year}.pdf`)
+    } catch (err) {
+      console.error('PDF export failed', err)
+      window.alert(`Could not export the PDF: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
       setIsExportingYtd(false)
     }
