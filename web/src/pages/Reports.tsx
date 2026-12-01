@@ -239,6 +239,9 @@ export function Reports() {
 
       const suffix = monthFilter === 'all' ? yearFilter : `${yearFilter}-${monthFilter}`
       doc.save(`BudgetPlannerPlus_report_${suffix}.pdf`)
+    } catch (err) {
+      console.error('PDF export failed', err)
+      window.alert(`Could not export the PDF: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
       setIsExportingPdf(false)
     }

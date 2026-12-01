@@ -276,6 +276,9 @@ export function InvestmentsAssetPage({
       }
 
       doc.save(`BudgetPlannerPlus_investments_${filenameSuffix}_${today}.pdf`)
+    } catch (err) {
+      console.error('PDF export failed', err)
+      window.alert(`Could not export the PDF: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
       setIsExportingPdf(false)
     }
